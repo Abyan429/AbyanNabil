@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-canvas: #f7f4ef;
+    --color-ink: #1f2937;
+    --color-muted: #6b6257;
+    --color-gold: #c6a56b;
+    --color-gold-dark: #a8854c;
+    --color-ocean: #0062a9;
+    --color-ocean-dark: #004a7d;
+    --color-clay: #7a685e;
+    --color-success: #16a34a;
+    --color-warning: #f59e0b;
+    --color-danger: #dc2626;
+}
+
+@layer base {
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-canvas text-ink antialiased;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply rounded-full bg-slate-300;
+    }
+}
+
+@utility app-shell {
+    @apply min-h-screen bg-canvas;
+}
+
+@utility sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-white/5 hover:text-white;
+}
+
+@utility sidebar-link-active {
+    @apply bg-white/10 text-white shadow-[inset_3px_0_0_0_#c6a56b];
+}
+
+@utility nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-500 transition hover:bg-slate-100 hover:text-ink;
+}
+
+@utility nav-link-active {
+    @apply bg-ocean-dark text-white hover:bg-ocean-dark hover:text-white;
+}
+
+@utility card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.35)];
+}
+
+@utility stat-card {
+    @apply relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-20px_rgba(15,23,42,0.35)];
+}
+
+.stat-card::after {
+    content: '';
+    @apply pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-gold/10;
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+
+@utility badge-success {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700;
+}
+
+@utility badge-warning {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700;
+}
+
+@utility badge-danger {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700;
+}
+
+@utility badge-info {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-2.5 py-1 text-xs font-semibold text-ocean-dark;
+}
+
+@utility badge-neutral {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600;
+}
+
+@utility input {
+    @apply block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-gold focus:ring-4 focus:ring-gold/10;
+}
+
+@utility input-error {
+    @apply border-red-300 focus:border-red-400 focus:ring-red-100;
+}
+
+@utility label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-4 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ocean-dark px-4 py-2.5 text-sm font-semibold text-white transition focus:outline-none focus:ring-4 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-ocean;
+}
+
+@utility btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-4 py-2.5 text-sm font-semibold text-white transition focus:outline-none focus:ring-4 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-gold-dark;
+}
+
+@utility btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition focus:outline-none focus:ring-4 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-slate-50;
+}
+
+@utility btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition focus:outline-none focus:ring-4 focus:ring-gold/20 disabled:cursor-not-allowed disabled:opacity-50 hover:bg-red-700;
+}
+
+@utility table-wrap {
+    @apply overflow-x-auto rounded-2xl border border-slate-200/80 bg-white;
+}
+
+@utility table {
+    @apply w-full min-w-[720px] border-collapse text-left text-sm;
+}
+
+.table thead {
+    @apply bg-slate-50/80 text-xs uppercase tracking-wide text-slate-500;
+}
+
+.table th {
+    @apply whitespace-nowrap px-4 py-3 font-semibold;
+}
+
+.table td {
+    @apply border-t border-slate-100 px-4 py-3 align-middle text-slate-600;
+}
+
+.table tbody tr:hover {
+    @apply bg-slate-50/60;
+}
+
+@utility section-title {
+    @apply text-lg font-semibold tracking-tight text-ink;
+}
+
+@utility skeleton {
+    @apply animate-pulse rounded-lg bg-slate-200;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #fff !important;
+    }
+}
